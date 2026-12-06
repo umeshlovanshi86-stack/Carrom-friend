@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carrom Friends</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #171717;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+h1 {
+  font-size: 25px;
+  margin: 18px 0 8px;
+}
+
+#score {
+  font-size: 18px;
+  margin: 12px;
+}
+
+.board {
+  width: min(92vw, 500px);
+  aspect-ratio: 1;
+  margin: 15px auto;
+  background: #d9a15e;
+  border: 12px solid #75401e;
+  border-radius: 8px;
+  position: relative;
+  box-shadow: 0 0 15px #000;
+}
+
+.inner {
+  position: absolute;
+  inset: 7%;
+  border: 3px solid #7b431f;
+}
+
+.pocket {
+  position: absolute;
+  width: 11%;
+  aspect-ratio: 1;
+  background: #21140c;
+  border-radius: 50%;
+}
+
+.top-left { top: -3%; left: -3%; }
+.top-right { top: -3%; right: -3%; }
+.bottom-left { bottom: -3%; left: -3%; }
+.bottom-right { bottom: -3%; right: -3%; }
+
+.line {
+  position: absolute;
+  width: 100%;
+  height: 1px;
+  background: #7b431f;
+  top: 50%;
+}
+
+.vertical {
+  position: absolute;
+  height: 100%;
+  width: 1px;
+  background: #7b431f;
+  left: 50%;
+}
+
+.circle {
+  position: absolute;
+  width: 35%;
+  aspect-ratio: 1;
+  border: 2px solid #7b431f;
+  border-radius: 50%;
+  left: 32.5%;
+  top: 32.5%;
+}
+
+#coins {
+  position: absolute;
+  inset: 0;
+}
+
+.coin {
+  position: absolute;
+  width: 7%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  border: 1px solid #333;
+}
+
+.black { background: #252525; }
+.white { background: #fff5dd; }
+.red { background: #c62828; }
+
+.striker {
+  position: absolute;
+  width: 10%;
+  aspect-ratio: 1;
+  background: #4aa3df;
+  border: 3px solid #e9f5ff;
+  border-radius: 50%;
+  left: 50%;
+  top: 83%;
+  transform: translate(-50%, -50%);
+}
+
+button {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 8px;
+  background: #f2a900;
+  color: #171717;
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Carrom Friends</h1>
+
+<div id="score">
+  Player 1: 0 | Player 2: 0
+</div>
+
+<div class="board">
+  <div class="inner">
+    <div class="line"></div>
+    <div class="vertical"></div>
+    <div class="circle"></div>
+
+    <div class="pocket top-left"></div>
+    <div class="pocket top-right"></div>
+    <div class="pocket bottom-left"></div>
+    <div class="pocket bottom-right"></div>
+
+    <div id="coins">
+      <div class="coin red" style="left:50%;top:50%"></div>
+
+      <div class="coin black" style="left:50%;top:42%"></div>
+      <div class="coin white" style="left:57%;top:46%"></div>
+      <div class="coin black" style="left:57%;top:54%"></div>
+      <div class="coin white" style="left:50%;top:58%"></div>
+      <div class="coin black" style="left:43%;top:54%"></div>
+      <div class="coin white" style="left:43%;top:46%"></div>
+
+      <div class="coin black" style="left:50%;top:34%"></div>
+      <div class="coin white" style="left:64%;top:42%"></div>
+      <div class="coin black" style="left:64%;top:58%"></div>
+      <div class="coin white" style="left:50%;top:66%"></div>
+      <div class="coin black" style="left:36%;top:58%"></div>
+      <div class="coin white" style="left:36%;top:42%"></div>
+
+      <div class="striker"></div>
+    </div>
+  </div>
+</div>
+
+<button onclick="alert('Next step: Striker movement!')">
+  Start Game
+</button>
+
+</body>
+</html>
